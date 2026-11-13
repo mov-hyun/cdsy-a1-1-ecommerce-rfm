@@ -1,0 +1,16 @@
+# Python environments and caches
+.venv/
+.python/
+__pycache__/
+*.py[cod]
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Local data and configuration
+/data/raw/
+/data/processed/
+.env
+.env.*
+!.env.example
+.DS_Store
