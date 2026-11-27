@@ -1,0 +1,32 @@
+{
+  "purchases_source": "https://doi.org/10.7910/DVN/YGLYDY",
+  "purchases_download": "https://dataverse.harvard.edu/api/access/datafile/7616235?format=original",
+  "purchases_license": "CC0-1.0",
+  "images_source": "https://amazon-berkeley-objects.s3.amazonaws.com/index.html",
+  "images_license": "CC-BY-4.0",
+  "image_metadata": "https://amazon-berkeley-objects.s3.amazonaws.com/images/metadata/images.csv.gz",
+  "sampling": "First 33554432 bytes of purchase CSV, excluding the final incomplete customer block",
+  "prior_filter": "Positive finite unit price and quantity, with customer, product and purchase date",
+  "customer_ids": "Local pseudonyms for original Survey ResponseID, no demographic survey included",
+  "customer_excluded": "545",
+  "start": "2018-01-01",
+  "end": "2022-12-31",
+  "image_downsampling_stride": 4,
+  "rows": 191392,
+  "columns": 9,
+  "customers": 544,
+  "image_linked_rows": 1111,
+  "image_products": 421,
+  "image_arrays": 413,
+  "pixel_shape": [
+    413,
+    64,
+    64,
+    3
+  ],
+  "sha256": {
+    "purchases.csv.gz": "0b0149d05af0f248f1c9a381e6bd5551167b617eebeeb4b31f07e589c76c0b15",
+    "images.npz": "4f21fe06e0b564fe60a635f7eef7f948fa9d2150d2a117a2ee14f1eab8dd3430",
+    "image_sources.csv": "aee519eefcf5900f1b44e429f76a5831f528b0b1cd745041fd842f474868accb"
+  }
+}

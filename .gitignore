@@ -14,3 +14,7 @@ __pycache__/
 .env.*
 !.env.example
 .DS_Store
+
+# Regenerated notebook previews and Python tool caches
+/reports/preview/
+/.cache/

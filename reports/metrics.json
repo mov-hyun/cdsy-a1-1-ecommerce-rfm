@@ -1,0 +1,103 @@
+{
+  "rows": 191392,
+  "columns": 9,
+  "customers": 544,
+  "image_rows": 1111,
+  "image_arrays": 413,
+  "image_products": 421,
+  "image_customers": 220,
+  "missing_name_lengths": 9294,
+  "group_filled": 1,
+  "global_filled": 9293,
+  "outliers": 15258,
+  "iqr_lower": -14.209999999999994,
+  "iqr_upper": 46.91,
+  "clipped_amount_mean": 17.884183873934127,
+  "original_amount_mean": 23.198805749456614,
+  "price_amount_correlation": 0.979770350735083,
+  "quantity_amount_correlation": 0.04862770649745926,
+  "image_mean_std_correlation": -0.6467884552510845,
+  "total_amount": 4440065.83,
+  "reference_date": "2022-12-31",
+  "segments": [
+    {
+      "segment": "VIP",
+      "customers": 154,
+      "mean_recency": 6.51948051948052,
+      "mean_frequency": 294.46753246753246,
+      "mean_monetary": 15862.306753246752,
+      "revenue": 2442795.2399999998,
+      "revenue_share": 0.5501709509563735
+    },
+    {
+      "segment": "Loyal",
+      "customers": 19,
+      "mean_recency": 6.526315789473684,
+      "mean_frequency": 123.47368421052632,
+      "mean_monetary": 4019.5715789473684,
+      "revenue": 76371.86,
+      "revenue_share": 0.017200614343143645
+    },
+    {
+      "segment": "Recent / Occasional",
+      "customers": 98,
+      "mean_recency": 11.142857142857142,
+      "mean_frequency": 53.69387755102041,
+      "mean_monetary": 2986.781224489796,
+      "revenue": 292704.56,
+      "revenue_share": 0.06592347303102936
+    },
+    {
+      "segment": "At Risk",
+      "customers": 98,
+      "mean_recency": 58.05102040816327,
+      "mean_frequency": 257.8979591836735,
+      "mean_monetary": 12430.96724489796,
+      "revenue": 1218234.79,
+      "revenue_share": 0.27437313694062954
+    },
+    {
+      "segment": "Dormant",
+      "customers": 175,
+      "mean_recency": 172.58285714285714,
+      "mean_frequency": 39.90857142857143,
+      "mean_monetary": 2342.6250285714286,
+      "revenue": 409959.38,
+      "revenue_share": 0.0923318247288239
+    }
+  ],
+  "holdout": [
+    {
+      "segment": "At Risk",
+      "customers": 70,
+      "repurchased": 60,
+      "repurchase_rate": 0.8571428571428571
+    },
+    {
+      "segment": "Dormant",
+      "customers": 203,
+      "repurchased": 139,
+      "repurchase_rate": 0.6847290640394089
+    },
+    {
+      "segment": "Loyal",
+      "customers": 18,
+      "repurchased": 18,
+      "repurchase_rate": 1.0
+    },
+    {
+      "segment": "Recent / Occasional",
+      "customers": 67,
+      "repurchased": 62,
+      "repurchase_rate": 0.9253731343283582
+    },
+    {
+      "segment": "VIP",
+      "customers": 184,
+      "repurchased": 182,
+      "repurchase_rate": 0.9891304347826086
+    }
+  ],
+  "holdout_start": "2022-10-01",
+  "holdout_end": "2022-12-31"
+}

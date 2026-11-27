@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-11-27T08:04:15.742281+00:00",
+  "unit_tests_passed": 9,
+  "executed_code_cells": 19,
+  "notebook_error_outputs": 0,
+  "notebook_image_outputs": 7,
+  "input_sha256_verified": true,
+  "purchase_rows": 191392,
+  "customers": 544,
+  "segments": 5,
+  "rfm_decimal_totals_and_distinct_days_verified": true,
+  "total_amount_usd": "4440065.83",
+  "external_ai_evaluation": "not rerun"
+}
