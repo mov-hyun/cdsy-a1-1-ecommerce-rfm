@@ -65,14 +65,16 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(pd.isna(analyzer.df.loc[1, "name_length"]))
 
     def test_group_median_imputation_uses_global_fallback_and_records_flag(self):
-        analyzer = self.analyzer()
-        analyzer.add_features()
-        analyzer.df.loc[1, "category"] = "No known names"
-        report = analyzer.handle_missing_values("name_length", "category", "median")
-        self.assertEqual(analyzer.df.loc[1, "name_length"], 2)
-        self.assertTrue(analyzer.df.loc[1, "name_length_imputed"])
-        self.assertEqual(report["before"], 1)
-        self.assertEqual(report["after"], 0)
+        for method in ("handle_missing", "handle_missing_values"):
+            with self.subTest(method=method):
+                analyzer = self.analyzer()
+                analyzer.add_features()
+                analyzer.df.loc[1, "category"] = "No known names"
+                report = getattr(analyzer, method)("name_length", "category", "median")
+                self.assertEqual(analyzer.df.loc[1, "name_length"], 2)
+                self.assertTrue(analyzer.df.loc[1, "name_length_imputed"])
+                self.assertEqual(report["before"], 1)
+                self.assertEqual(report["after"], 0)
 
     def test_iqr_threshold_detects_extreme_without_mutating_money(self):
         analyzer = self.analyzer()

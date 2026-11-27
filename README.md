@@ -27,7 +27,7 @@ from src.pipeline import DataAnalyzer
 analyzer = DataAnalyzer("data/sample/purchases.csv.gz", "data/sample/images.npz")
 analyzer.load_data()
 analyzer.add_features()
-analyzer.handle_missing_values("name_length", group_col="category", strategy="median")
+analyzer.handle_missing("name_length", group_col="category", strategy="median")
 outliers = analyzer.detect_outliers("amount_usd", threshold=1.5)
 rfm = analyzer.calculate_rfm(reference_date="2022-12-31")
 print(rfm.groupby("segment").size())
@@ -95,10 +95,12 @@ ML 확장 타깃은 **기준일 이후 92일 동안 관측 구매가 없음**이
 | --- | --- | --- |
 | `load_data()` | 생성자 CSV 경로 → 검증된 `df` | ID 보존, 날짜·금액 오류 확인 |
 | `add_features()` | `df`, 이미지 NPZ → 이미지 피처 표와 파생 컬럼 | 같은 사진 통계를 한 번 계산해 거래에 매핑 |
-| `handle_missing_values(column, group_col, strategy)` | 대상·그룹·평균/중앙값 → 대치와 처리 건수 | 그룹 정보 활용, 전역 대치, 플래그 보존 |
+| `handle_missing(column, group_col, strategy)` | 대상·그룹·평균/중앙값 → 대치와 처리 건수 | 그룹 정보 활용, 전역 대치, 플래그 보존 |
 | `detect_outliers(column, threshold)` | 변수·IQR 배수 → 이상치 행·경계 | 임계값 변경 가능, 실제 금액 보존 |
 | `summary_statistics(columns)` | 컬럼 목록 → 평균·중앙값·표준편차·사분위수 | 통계 재사용 |
 | `calculate_rfm(reference_date)` | 기준일 → 고객별 R/F/M·점수·라벨 | 미래 구매 제외, 구매일 빈도·금액 합계 보존 |
+
+과제에서 요구한 결측 처리 API는 `handle_missing()`이다. 기존 이름 `handle_missing_values()`도 같은 인자를 받는 호환 메서드로 유지하며 `handle_missing()`에 위임한다. 두 이름의 대치 결과와 처리 건수·플래그는 같은 테스트로 확인한다.
 
 경로·결측 전략·IQR 배수·기준일은 함수 인자다. 노트북의 입력 경로와 보류 날짜도 첫 설정 셀에서 변경한다.
 

@@ -61,7 +61,7 @@ class DataAnalyzer:
             raise ValueError("A declared image key is missing from the image archive")
         return features
 
-    def handle_missing_values(self, column, group_col, strategy="median"):
+    def handle_missing(self, column, group_col, strategy="median"):
         """Impute a numeric feature by group statistic, then global statistic, with a flag."""
         if strategy not in ("median", "mean"):
             raise ValueError("Choose a median or mean group statistic")
@@ -76,6 +76,10 @@ class DataAnalyzer:
         self.df[flag] = self.df.get(flag, False) | missing
         return {"before": int(missing.sum()), "after": int(self.df[column].isna().sum()),
                 "strategy": strategy, "group_col": group_col}
+
+    def handle_missing_values(self, column, group_col, strategy="median"):
+        """Keep existing callers compatible with the required handle_missing API."""
+        return self.handle_missing(column, group_col, strategy=strategy)
 
     def detect_outliers(self, column, threshold=1.5):
         """Return IQR-flagged rows and their bounds without changing original purchases."""
